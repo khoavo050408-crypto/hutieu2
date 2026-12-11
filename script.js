@@ -6,6 +6,9 @@
   const htmlEl = document.documentElement;
   const announcerEl = document.getElementById("live-announcer");
 
+  const a11yMobileToggle = document.getElementById("a11y-mobile-toggle");
+  const a11yControlsPanel = document.getElementById("a11y-controls-panel");
+
   const fontButtons = document.querySelectorAll("[data-font-scale]");
   const toggleContrastBtn = document.getElementById("toggle-contrast");
   const toggleSpacingBtn = document.getElementById("toggle-spacing");
@@ -138,9 +141,19 @@
     });
   }
 
+  if (a11yMobileToggle && a11yControlsPanel) {
+    a11yMobileToggle.addEventListener("click", () => {
+      const isOpen = a11yControlsPanel.classList.toggle("is-open");
+      a11yMobileToggle.setAttribute("aria-expanded", String(isOpen));
+      announce(isOpen ? "Đã mở bảng tùy chỉnh hỗ trợ tiếp cận." : "Đã thu gọn bảng tùy chỉnh hỗ trợ tiếp cận.");
+    });
+  }
+
   // =========================================================================
   // Text-to-Speech (Vietnamese)
   // =========================================================================
+  let isCurrentlySpeaking = false;
+
   function getVietnameseVoice() {
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices();
@@ -148,8 +161,16 @@
   }
 
   function setSpeakingUI(isSpeaking) {
+    isCurrentlySpeaking = isSpeaking;
     if (stopSpeechBtn) stopSpeechBtn.hidden = !isSpeaking;
     if (readPageBtn) readPageBtn.setAttribute("aria-pressed", String(isSpeaking));
+    if (heroListenBtn) {
+      heroListenBtn.setAttribute("aria-pressed", String(isSpeaking));
+      const labelEl = heroListenBtn.querySelector("span");
+      if (labelEl) {
+        labelEl.textContent = isSpeaking ? "Dừng đọc" : "Nghe thông tin quán";
+      }
+    }
   }
 
   function stopSpeech() {
@@ -196,10 +217,22 @@
     "5, Hủ tiếu Lòng heo: 45 nghìn đồng.";
 
   if (readPageBtn) {
-    readPageBtn.addEventListener("click", () => speakText(introSpeechText));
+    readPageBtn.addEventListener("click", () => {
+      if (isCurrentlySpeaking) {
+        stopSpeech();
+      } else {
+        speakText(introSpeechText);
+      }
+    });
   }
   if (heroListenBtn) {
-    heroListenBtn.addEventListener("click", () => speakText(introSpeechText));
+    heroListenBtn.addEventListener("click", () => {
+      if (isCurrentlySpeaking) {
+        stopSpeech();
+      } else {
+        speakText(introSpeechText);
+      }
+    });
   }
   if (readMenuBtn) {
     readMenuBtn.addEventListener("click", () => speakText(menuSpeechText));

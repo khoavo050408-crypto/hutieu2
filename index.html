@@ -53,18 +53,31 @@
   <!-- Accessibility Toolbar -->
   <section class="a11y-bar" aria-label="Công cụ hỗ trợ tiếp cận">
     <div class="container a11y-bar__inner">
-      <div class="a11y-bar__title">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="4.5" r="2.2" fill="currentColor"/>
-          <path d="M4 8.5h16M12 8.5v5.5m0 0-3.5 6.5m3.5-6.5 3.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-        <span>Hỗ trợ tiếp cận:</span>
+      <div class="a11y-bar__head">
+        <div class="a11y-bar__title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="4.5" r="2.2" fill="currentColor"/>
+            <path d="M4 8.5h16M12 8.5v5.5m0 0-3.5 6.5m3.5-6.5 3.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span>Hỗ trợ tiếp cận</span>
+        </div>
+
+        <button
+          type="button"
+          id="a11y-mobile-toggle"
+          class="a11y-btn a11y-mobile-toggle"
+          aria-expanded="false"
+          aria-controls="a11y-controls-panel"
+        >
+          <span>Tùy chỉnh</span>
+          <span class="a11y-mobile-toggle__chevron" aria-hidden="true">▾</span>
+        </button>
       </div>
 
-      <div class="a11y-bar__controls" role="group" aria-label="Tùy chỉnh hiển thị và âm thanh">
+      <div id="a11y-controls-panel" class="a11y-bar__controls" role="group" aria-label="Tùy chỉnh hiển thị và âm thanh">
         <div class="a11y-group" role="group" aria-label="Chọn cỡ chữ">
           <button type="button" class="a11y-btn" data-font-scale="normal" aria-pressed="true" aria-label="Cỡ chữ mặc định">
-            Cỡ chữ: Chuẩn
+            Chuẩn
           </button>
           <button type="button" class="a11y-btn" data-font-scale="large" aria-pressed="false" aria-label="Cỡ chữ lớn hơn">
             A+ Lớn
