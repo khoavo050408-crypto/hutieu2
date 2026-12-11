@@ -10,9 +10,9 @@ Trang web giới thiệu **Quán Hủ Tiếu LUCKY**, được thiết kế tố
 - **Thực đơn:**
   - Hủ tiếu Sườn: 45.000đ
   - Hủ tiếu Hải sản: 40.000đ
-  - Hủ tiếu Thập cẩm: 40.000đ
+  - Hủ tiếu Thập cẩm: 45.000đ
   - Hủ tiếu Giò heo: 45.000đ
-  - Hủ tiếu Lòng heo: 45.000đ
+  - Hủ tiếu Lòng heo: 40.000đ
 
 ## Tính năng thân thiện với người khiếm khuyết
 

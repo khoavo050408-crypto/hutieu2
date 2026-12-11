@@ -206,15 +206,15 @@
     "Quán Hủ Tiếu LUCKY. Địa chỉ: 126B Nguyễn Trung Trực, Phường Long An, Tỉnh Tây Ninh. " +
     "Giờ mở cửa: từ 6 giờ sáng đến khi hết, thường hết khoảng 7 giờ sáng. " +
     "Các món hủ tiếu ăn kèm gồm: Hủ tiếu Sườn 45 nghìn đồng, Hủ tiếu Hải sản 40 nghìn đồng, " +
-    "Hủ tiếu Thập cẩm 40 nghìn đồng, Hủ tiếu Giò heo 45 nghìn đồng, và Hủ tiếu Lòng heo 45 nghìn đồng.";
+    "Hủ tiếu Thập cẩm 45 nghìn đồng, Hủ tiếu Giò heo 45 nghìn đồng, và Hủ tiếu Lòng heo 40 nghìn đồng.";
 
   const menuSpeechText =
     "Thực đơn Quán Hủ Tiếu LUCKY gồm 5 món: " +
     "1, Hủ tiếu Sườn: 45 nghìn đồng. " +
     "2, Hủ tiếu Hải sản: 40 nghìn đồng. " +
-    "3, Hủ tiếu Thập cẩm: 40 nghìn đồng. " +
+    "3, Hủ tiếu Thập cẩm: 45 nghìn đồng. " +
     "4, Hủ tiếu Giò heo: 45 nghìn đồng. " +
-    "5, Hủ tiếu Lòng heo: 45 nghìn đồng.";
+    "5, Hủ tiếu Lòng heo: 40 nghìn đồng.";
 
   if (readPageBtn) {
     readPageBtn.addEventListener("click", () => {
