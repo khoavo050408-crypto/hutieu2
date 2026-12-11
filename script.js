@@ -2,7 +2,6 @@
   "use strict";
 
   const STORAGE_KEY = "lucky_a11y_prefs_v1";
-  const PHONE_NUMBER = "0919882331";
 
   const htmlEl = document.documentElement;
   const announcerEl = document.getElementById("live-announcer");
@@ -25,7 +24,6 @@
   const orderSummaryList = document.getElementById("order-summary-list");
   const orderTotalEl = document.getElementById("order-total");
   const copyOrderBtn = document.getElementById("btn-copy-order");
-  const smsOrderLink = document.getElementById("btn-sms-order");
   const clearOrderBtn = document.getElementById("btn-clear-order");
 
   const defaultPrefs = {
@@ -185,7 +183,6 @@
 
   const introSpeechText =
     "Quán Hủ Tiếu LUCKY. Địa chỉ: 126B Nguyễn Trung Trực, Phường Long An, Tỉnh Tây Ninh. " +
-    "Số điện thoại: 0919 882 331. " +
     "Giờ mở cửa: từ 6 giờ sáng đến khi hết, thường hết khoảng 7 giờ sáng. " +
     "Các món hủ tiếu ăn kèm gồm: Hủ tiếu Sườn 45 nghìn đồng, Hủ tiếu Hải sản 40 nghìn đồng, " +
     "Hủ tiếu Thập cẩm 40 nghìn đồng, Hủ tiếu Giò heo 45 nghìn đồng, và Hủ tiếu Lòng heo 45 nghìn đồng.";
@@ -353,19 +350,6 @@
     const hasItems = selectedItems.length > 0;
     if (copyOrderBtn) copyOrderBtn.disabled = !hasItems;
     if (clearOrderBtn) clearOrderBtn.disabled = !hasItems;
-
-    if (smsOrderLink) {
-      if (hasItems) {
-        const { text } = buildOrderMessage();
-        smsOrderLink.href = `sms:${PHONE_NUMBER}?body=${encodeURIComponent(text)}`;
-        smsOrderLink.classList.remove("is-disabled");
-        smsOrderLink.removeAttribute("aria-disabled");
-      } else {
-        smsOrderLink.href = `sms:${PHONE_NUMBER}`;
-        smsOrderLink.classList.add("is-disabled");
-        smsOrderLink.setAttribute("aria-disabled", "true");
-      }
-    }
   }
 
   menuCards.forEach((card) => {
@@ -407,7 +391,7 @@
       try {
         await copyToClipboard(text);
         copyOrderBtn.textContent = "Đã sao chép đơn hàng!";
-        announce("Đã sao chép nội dung đơn hàng để dán vào Zalo hoặc tin nhắn.");
+        announce("Đã sao chép nội dung đơn hàng.");
         window.setTimeout(() => {
           copyOrderBtn.textContent = defaultLabel;
         }, 2200);

@@ -6,7 +6,6 @@ Trang web giới thiệu **Quán Hủ Tiếu LUCKY**, được thiết kế tố
 
 - **Tên quán:** Quán Hủ Tiếu LUCKY
 - **Địa chỉ:** 126B Nguyễn Trung Trực, Phường Long An, Tỉnh Tây Ninh
-- **Số điện thoại:** 0919 882 331
 - **Giờ mở cửa:** Từ 06:00 sáng đến khi hết (thường khoảng 07:00 sáng)
 - **Thực đơn:**
   - Hủ tiếu Sườn: 45.000đ
@@ -21,7 +20,7 @@ Trang web giới thiệu **Quán Hủ Tiếu LUCKY**, được thiết kế tố
 - **Chế độ tương phản cao:** Nền đen chữ trắng/vàng chuẩn WCAG AAA.
 - **Giãn chữ dễ đọc & Giảm chuyển động:** Hỗ trợ người khó đọc hoặc nhạy cảm với chuyển động.
 - **Đọc to nội dung (Text-to-Speech):** Đọc giới thiệu quán và từng món ăn bằng giọng tiếng Việt.
-- **Soạn đơn nhanh không cần gọi điện:** Hữu ích cho người khiếm thính hoặc khó nói — chọn món, sao chép tin nhắn gửi Zalo/SMS tới `0919 882 331`.
+- **Soạn đơn nhanh không cần nói:** Hữu ích cho người khiếm thính hoặc khó nói — chọn món, sao chép nội dung hoặc đưa màn hình tại quầy.
 - **Điều hướng hoàn toàn bằng bàn phím:** Phím `Tab`, `Shift + Tab`, `Enter`, khung focus đậm rõ và hỗ trợ trình đọc màn hình (`aria-live`, landmarks).
 
 ## Hướng dẫn đưa lên GitHub và triển khai lên Vercel
